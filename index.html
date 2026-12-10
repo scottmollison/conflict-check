@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conflict Check | Dr. Scott Mollison, Orthopedic Surgeon</title>
+<style>
+  :root{
+    --green:#2A651C;      /* invoice headline green */
+    --forest:#1F2B20;     /* logo badge */
+    --tint:#EEF3ED;       /* invoice band */
+    --ink:#393A3D;        /* invoice body text */
+    --muted:#6B6E73;
+    --line:#D4DBD3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#FAFBFA;color:var(--ink);
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 20px 48px}
+  .card{background:#fff;border:1px solid #E3E7E2;border-radius:8px;overflow:hidden}
+  .brand{background:#fff;padding:28px 28px 22px;border-bottom:3px solid var(--green);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand img{height:64px;width:auto;display:block}
+  .brand .contact{color:var(--ink);font-size:13px;line-height:1.55}
+  .brand .contact b{display:block;color:var(--green);font-size:24px;letter-spacing:.04em;margin-bottom:4px}
+  .brand .contact a{color:var(--ink);text-decoration:none}
+  .intro{padding:20px 28px 6px;background:var(--tint)}
+  .intro p{padding-bottom:16px}
+  .intro h1{display:none}
+  .intro p{margin:0;color:var(--muted)}
+  form{padding:8px 28px 28px}
+  fieldset{border:0;margin:22px 0 0;padding:0}
+  legend{color:var(--green);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+         padding:0 0 8px;border-bottom:1px solid var(--line);width:100%;margin-bottom:6px}
+  .row{margin-top:14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  label,.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+  .req{color:var(--green)}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:-2px;margin-bottom:5px}
+  input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;
+       border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(42,101,28,.15)}
+  .choices{display:flex;flex-wrap:wrap;gap:8px}
+  .choices label{font-weight:400;display:flex;align-items:center;gap:6px;border:1px solid var(--line);
+       border-radius:6px;padding:7px 12px;margin:0;cursor:pointer}
+  .choices input{accent-color:var(--green)}
+  .captcha{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .captcha input{max-width:160px}
+  .captcha a{color:var(--green);font-size:13px}
+  .actions{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  button{font:inherit;font-weight:600;background:var(--green);color:#fff;border:0;border-radius:6px;
+       padding:11px 26px;cursor:pointer}
+  button:hover{background:#235617}
+  button[disabled]{opacity:.6;cursor:default}
+  .note{color:var(--muted);font-size:13px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+  @media (max-width:560px){.two{grid-template-columns:1fr}.brand .contact{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="card">
+  <div class="brand">
+    <div class="contact">
+      <b>CONFLICT CHECK</b>
+      <strong>Scott Mollison MD LLC</strong><br>
+      <a href="tel:+13153455169">315-345-5169</a> &nbsp;|&nbsp; <a href="mailto:hello@drscottmollison.com">hello@drscottmollison.com</a>
+    </div>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAABLKADAAQAAAABAAAAVwAAAAD/wAARCABXASwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwACAgICAgIEAgIEBgQEBAYIBgYGBggKCAgICAgKDAoKCgoKCgwMDAwMDAwMDg4ODg4OEBAQEBASEhISEhISEhIS/9sAQwEDAwMFBAUIBAQIEw0LDRMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMT/90ABAAT/9oADAMBAAIRAxEAPwDwn9s79sbxx8a/iBqfhnwxqUtp4RsZntraC3cqt0qHaZpSuN4cjKqeAuPevgmiiuVu+rONu7uwooooEFFFFIAoor69/Zk/ZJ8SftBrP4guLsaXoVpL5L3BXe8sgAJSNeM4BGSeBkUDUW9EfIVFfsi/7Gn7IPh3Uv8AhG/EvieX+0hgNFJeQxOD/ubeM+hrR8W/sB/s62ukHUbfxBdaSjLlJ5p4pI/ryFyPoaVy/ZM/F2ivR/iv4EsPhv43uvCemava65bwhHS7tG3RsHGcH0YdGGTXnFMzasFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAdF4W8XeKfBGsR+IPB+oXGmXsJyk1s5jYY5xkHkexyK/oM/Zf8A+Cg/gXxT8J7ab416nBYeILOV7ackhROqBSswXjG4NggcbgcV/OjSFQapSa2KjNx2P//Q/JOug8Kano+jeJLLVfEFiNTsYJQ81oXKCZB1XcORmuforkOI/a79n/4U/siftA+EJPEug+F/ss9pIIbq2klctE5GRyG5VhyDXuM/7FP7Nk8DwL4fWMupUOssmVJGMjnqOtfIn/BMiZ4dM8cyLz5YtHAPTIWY1+knws8fad8UPh7pXjzTMCPUYA7IDnZIp2yIf91wRUu6OuCTSuj+bD4meBdS+Gfj/V/AerZ87S7l4d399Aco49mUg/jXDV+o3/BSj4XfYdf0f4uadHiO/T7BeEDjzYgWiY/7yZX/AIDX5c1SOaceV2Ox8A+AfFHxN8VWvgzwdbG6v7skIg4AAGWZj0Cgckmv1H+HX7MX7X/wu0C78J+CfFNnYWdxG1wEU7wLhsKyqSuVYgA7unFeM/8ABNUW3/C6dX80AyDR5PLPcfvot2Pwr9tqls2pU01c+BPCn7N3wF+LHhbUdF13Q5bHxXY/6Pqck8zPdR3bpuExckiRZCd6tjBFflxP+z9+0PqttNaPo+o3dpps01uQ5Zo4zAfnwGOFGOc9MV+z/hC/Gr/ta+LbrRDvsrLQbCzvXX7hvBK7opI4LrEefQcV0v7Uvia58H/s9eLNbsG8uf7E0KMOCGuGWHP1Ac0JtFOCaufzagAcCikAwMClqjlCivuv9hP4U/Dn4w+MNc8M/EHTTfC3tI7mBxIybD5mxhgdd24H8K2dE0f9lX4o/Em6+D/9i3Xha8e5msrDUI5/NjeZHKqJEbpvxxz1OKLlqF1c/Puivq7RPgc3w7/aj0b4PfFOzF9aXV7FAdjFFnhuMrHKrDnAJzj1BFfT3xc8Lfsq/C/422Pwb1fwlMYL6O2330VywMRumKqQhzkLxn+VAKHU/LOivqn9rb9ny2/Z88f2+kaPctc6ZqkLXFqZMeYmxtro2OuDjB7g18rUEtWdmFFfp3+xB8Bfg98Z/h3q194+0tp7ywv/ALOs6ysm5JIwyjA4ypzj1r4U+Lnw21P4ZfFPVvhxKjO9ndGK3yOZI3OYWHruUj8aPIbg0kzy+iv1d+M/7KPww+Ef7Ktx4ons2n8TWkFqs1z5hwLiWVBJ8vTC7ioFfPn7OH7PHhXxF4F1b48/GKWSHwroofbDGcSXTx4yAey7iF45LHFFxum07HxLRX3t8PviJ+zT8T/GMPw78VeBodDsdUlFtaXttO5mikkO2MyZ45OATyAa8d+M/wADLn4CfGm18G68p1DSp54ZreT7n2i2aQKykjow5VsdDzQJw0uj5ror9Dv27vg98KvgyPDulfD7SjZz6kbiaWYys+Ui2qEwfds59q+EvCTaWvirTDrkBubL7XCJ4QdpeMuAyg9sjvQDjZ2Oeor9Bv28Pg98MPg5d+G9M+HmmGye/S5mmkMjPuWMoqrhvck5r4V8MfYT4l04anD9ptjdQiWLJXehcBlyOmRxmgUo2djDor9CP28PhD8LPg3N4c0r4e6WbKa/W4nmkMjPlIyiquG9yTmrt/8ADnwF8AP2e/C3xQ1PwynizUvE22WeS5dxBaxum9EATuQcZPcGgrkd7M/Oqivpv41aj8DfE3gHw94t+FmmjRNUlubmDU7DzDIV2qjRuuf4Dk4P4dq9b+FfwI8A+BfglJ+0j8dYZLy0m2jS9LRthnZ2KoXPXDkEgD+EZNAuXWx8E8UV+hfwjv8A9nf9ozxG3wt17wpH4W1LUFcade2MrMPMRSwR1fgkgEj1xjivG/CXwdtfBP7VGm/Br4pWn261k1BbOQKxQSxzg+VKpHODlWx+FFw5Ox8sUV+iX7aH7JulfCq2t/iL8MYHGhsRBeQ7i/2eXOFbPXY/Q56N9a8SufB3gcfsf2/xDTTtuvN4gOmtdeY3MQjMv3OmcYX8M0IHBp2Z8tUUUUEn/9H8k6KKK5DiP1g/4JnD/iT+PP8Actf/AECer/8AwTe+KjyPrnwc1KTIjZtRsQT2LbZ0H47Wx9aof8Ezv+QP48/3LX/0Cevz3+DfxFufhR8W9J8eQEhLK7/fqP4oHJWVfxQn8aW+hupWUWf0H/Hz4Y23xf8AhLrPgaVQZ54TLat3W4i+aIj6sNp9ia/mduLee0nktLpDHLExR1PVWU4IP0Nf1d2V7a6haQ6jYOJIJ0WWN16MjjcpH1BBr8A/24/hd/wrf463t/Yx7LDxAv8AaEGBhQ7nEyj6OCfowpRfQdeOikev/wDBM/Qbi6+KeveIwP3VjpghJ/255VIH5RmvpX9vL9onxD8LdM0zwH4DuzZ6rqYa4uJkxvjt1JVQuehds8+i1d/4Jx+CDoPwXu/F0yYl1++dlJ6+Tbjy1/N95r8z/wBrzx23j/8AaE8RalG++3sZ/sEGDkeXbfJx9XDH8afUV+WB9+f8E8PjVZ+INL1D4U6tEiapAXv1uR/rLtXb940rEktIhI5/u/Svof8Abh/5Nh8S/wDbt/6UR1+Uv7CVxLb/ALTmgrGSBLHdo2O4Nu5wfxAr9Wf24f8Ak2HxJ/27f+lEdLqXB3gfz0UUUVRyn6Vf8Exf+Sr+If8AsFp/6PWvlDTtMv8AVP2n00zR1LXEniYiML14uySfwAzXbfso/tCeHv2d9d1bxDqumzahcX8EdvH5bhQiK29sg9SSFxXbaT+0v8HvAXiTUPiF8O/CMn/CRXskssdxezeYkDzEliijpyaRqmnFH1J+0/qejXv7bvwy0+0Ia7tJbb7QV5I8y5LRqffGT9DXrvjLR/gR4w/bEs/D3jawkbxFbafb3dpK0mIJmjZ2SMp3ZQNw55xX5DeCPjBPZfHGx+MvxEE2rT2939skCttZ5FB8sDPAVTjj0GK9C+PX7Rtj8Svi3pHxh8D2c2kappscQZpHDBmgfdGRj2JDeoosNTWrKf7Yni74h+J/jnqlj8REWCXSna2tIY8iNbfJZGXPXzAQxPc/Svl143jbZIpU+hGDX2d8c/2lPAPxl1zw743uPDbQa1pU0BuyXBiuYI23tEw69eFPocV5v+0z8XPCXxm8fQeJ/BmkDR7WG0S3ZAFUyOrMxYheOAdo9hTIla7dz2P4KeLtZ8Bfsm+KPGfh9zHdaZ4p0q4QgkA7ACVOOqsOCK+6Pin4D+HnjvU/DP7Y97JGul6Ppf8AaF1C2P8ASDGvmWqe5WU7D9AK/LPwx8XvC+i/s76/8GbzT5pb3Wb2O9W6VwER4dojBXrgAHP1p1z+0T4kuf2dYf2fnQ/Z4r3zvtG7k24PmLDj0Eh3fTihopTVrH2/rnijWvHP/BO3WvF+vSmW81HVJbiZiT1fUFOB7DOAPSpTLb63/wAEyTDoHLWUarcqnUNHfBpN2PYhj7V8yw/tK+DIP2U5P2eI9JuBcyR7jdbxs88ziYtjrjIxiuC+AP7R+r/BhL/w1qdour+G9XVlvNPkPB3DaWQ9iRwfWlYfOvwPCvB9peX/AIu0my08Fp5r23SML13tIoXH41+oH/BSDUdOk8f+BNJR1a8gMskoH3lR5ogmfYlWIrwDw38Wf2Wvhlrq+PfAvhy/vdXiJktYL2QGC3kxkMMddp6V84+Jfinq3xD+KkfxK+Iha8Z7qKWaOM7f3MbA+UmegCjA/OmSmkrH37/wVB/5Dvg3/r2vP/Q46/MXRoJl1awnZCI3uYwrEcEh1zg98Z5r77+M37VXwO+O93p13478MX5bTBIsPkzqvyyEFgfXlRXi3xL+NHwu8Wax4Ns/C3hxtM0Hww5aa2DDzJ98iO+W9SE6n1oQ5tN81z6i/wCCn7L/AMJJ4PXv9lu//RkdfmdoUE6axp1w6MI3uogrEcMVkXIB74zzX3z8Zv2pvgR8d73Tr3xz4Zvy+mK6xGGdVyshBZT6jIrxT4o/Gn4Y+LtQ8Haf4Q8ONpWieGJWeW3DgyTh5Edvm9SE6n1oQp2u2mfUH/BT8Y8TeD2PT7Jd/wDoyOvNfgx+1zrfwm0CP4O/GTRBquiQIoSOZAZoopAHVSrZVkw2V4yAeDXDftZftK+G/wBo2PRptM0qXTrnS/OUvI4YNHLtO3A7hlzWv4r+NX7O3xZOnT/EPw5fWV9Y2cFo13ZSLmUQRqg3qevTg+lIpy95tM9C/ai+Avwn1D4Rw/tI/A5/I064dFuLYf6vEjbMoDyrK/DLnHpXq37Ycllq/wCxr4F1Tw6N1hHJYcr0VfsjoAfo3H1r44+MX7Qmi+JfhxpvwR+FunyaV4X06TznEzbpriXcWDOfTJJx6/SnfCT9pSDwz8Pbv4MfE7Tjrvha75SINtlt2J3ZjY+jfMB2NAuZXaOV/ZOtrm6/aR8HJaqWZdRRzjsqKxY/QAHNfa/x/wBT0rUP+ChHgi304q0tpLpkNyR2k81nAPuEZa8E8KfHb4FfA97jxD8F9Du7vX5onihutSYFbcNwdqjqcV4R8OfivHofxtsvjH4/il1aa3u2vpArbWefkoST2VscegxTBNJWPun4T/tBWlp8Z/F3wA+LBW88Na9q1/BE1wc+RJJMw2Ek8Ruen91sEVm/tQfBYfAf9mIeC7a4+02kviw3dqx++IZLdgqv23DaQcda/Pb4k+J9P8YfEPWfGOiwvawaleSXccbtl0MjbyMj0YnFe6/E/wDaj1v4r/AzRfhX4mtzJqGlXSTPfFv9bHFG6IGH97Dcnviiwc900z5RooooMj//0vyTooorkOJH6wf8Ezv+QP48/wBy1/8AQJ6/KS45nkH+2386/Vv/AIJnf8gfx5/uWv8A6BPX5ST/APHxJ/vt/Og0n8MT96P2DPiuPiH8FovDV/Ju1Dwyws3ycloCN0D/AJZT/gNR/t5fB+4+JfwiXxBocJm1Tw9L58SIMtJDIQkqDH4N/wABr83f2Gfih/wrr462Wm3smyw8Qr/Z82T8odzmFj9JAB9GNf0AMoIKOMjoQah6O5tTfPGzPArMWP7On7NiGbAHhnRst23ThMn8WmbH41/N5c3VxfXMl7dtvlmdpHY92Y5J/M1+23/BRzx7/wAI/wDCCy8D2z7Z9fvBvA6+RbYdvwLlBX4hVUe5nWeqS6H1t+wyM/tO+Hfpdf8ApPJX6xftw/8AJsPiX/t2/wDSiOvyd/YaOP2nfDn0uv8A0nkr9Yv24f8Ak2HxL/27f+lEdJ7lU/gZ/PPRRRVHOFFFFAB05r0EfCzx4dI/toaefK8j7Ts3p53k4z5nlbt+3HOdvTnpXnpGQRX1L/wsfwAfHI+Mpurr+0hDn+yvLHl+f5Hk7fN3Y8jPO3bnHy+9MaS6nj2kfCrx3r2i2+v6TY+db3YkaACRBJKIiVfZGWDNggjgUaP8LPGmveH28UaZbxPYoBvkaeJdmSQAyswIJKnAI5xxXsXgX4veCPDukeEbHUbHzL7RIb4C9O4tazzSvJA6R7gsgUkMQwrx/Q/FFhYfDjxH4YuWY3eqXFhLDgfKRbvKZMnt98YouFkYFv4P8SXd5pWn29qzTa4AbFcjMwMjRDHP99SvPpVrw/4C8VeKIZrrSLYNDbyCJ5ZHSKMSHom5yoLew5xXvXg346aT4YuvANs1tBLbaDGq30klujzKftksx8pzzwjgjBGDmvPdK1/wd4h8DR+CPE17PpbWOo3F9DPFH5qSrcqisrruU718sbGz0JFIdkchp3w28a6prF/oMFkY7rS08y6SZ1iESllQFmcgYLMoHPORiprb4YeOLnX7nwzHZbby0g+1Sh5EVFg+XEm8tsKncuCDg5r1iT4u+EZdX8UXdzZPd2l9o9lpdpFOSGm+xyW4EkzIQQzLEWOD1wKPAvxg0yTxdqur+KRFYQXOh/2TaIsHnwwrG8RjVo2PzDCHJJzk5oCyPI7L4beLtR1658OWMEct1aQG5m2zRlEiG0FjJu2YywHXqaZc/Dfxpa+ILTwxLYt9s1AZtlVlZZgM5KOpKsBg5weCK9N0XxN4KtvFniaPUNR2WeuaRJZpc29r5apK7wvxCG4A8s9D15rU0H4k+C/CviHwZp1lNcXmneG7m7uZ7uRNru10oBWNMnCJtGATySTQFkeMeG/AHivxZZvqOi2wa3SQRGWSRIkMhGQitIVDNjnA6d65+LSNTn1ddBghaS9eb7OsK8sZS20IMdTu4r1TRNb8G+IPh/p3grxVfT6VLo93cXEcsMXmpMlyI9wZdykSKU+VuRg47V57o+oW+k+LrbVbK6ngitbtZY7hQDMio+VkA6bxjOOmaBPyNi7+GnjKz1uy8OtbJJeahIYYI4pY5C0inBUlGIBBPfFc1FoWrTaRJr0UJNpFcJaNJkYE0isyp9SFY/hX0ZqvxQ8C6V4x8MeMtKjW/wBR0vUGu765htxaCaEldqGMEgyD5yX75Arhtf17wTovgv8A4Q3wleT6j9r1aPUpppYhF5aQxvGkYG5tzHzGLHpwMUDsjlfFHwu8ceDbSW+8QWQiit5BDMVkSTypDnCyBGJQnBxkDkYqG/8Ahr400vRjruo2YhgWJZmVpIxKsb42uYt28A5GOO9exfEz4t+DvFNj4qi8MWP2GfV9WiuvN+Zjd26M7gOGYiNlchvl4OcdqzfF/ij4X+Jr3xD48mnuZdR1u2bybB4/ltrqRkJYS7sGNArBBtzggdqAsjzC9+G3i/TtAj8S38EcVrNbpdR7pow7RSfdYR7t5B7cVNYfCzx5qelR6xZWBeKaJpok3oJZI16ukRbey8HBC844r1fxx468H+KPhxpmk2t7HHd2OkWlm8LWSmUzW/3gLndkKe3HTipdP+IHgCbxZofxU1G7u4L/AEaCzRtNjjBSSSyjWNAku7CRybAXG0kZbHWgLI8FXwj4jbQLbxUlnIdOu7lrOKfHyNOoUmPPY4YHnrWZq2lX+harc6JqsZhurOV4Zoz1V0JVlOPQivoXwZ8ZtF0LwnpPhPW7druwl1K9n1S1AwvlTm3aGSI9pYmjYqe3ToTXj/xJ12x8UfETXvEulljbahqFzcxFhhtksjMuR2ODzQJ2OKooooEFFFFAH//T/JOilIKkqwwR1Brf8KXnh7T/ABHZ3vi2zfUNNikDXFtHIYmlTuocZ2n3rkOI/VT/AIJlaTdv4Z8a6htIiuJba3RuxdY5CR+G8Z+tfkxqVtNZalc2VwpWSGaRGBGCGViCPzFfp74C/b7+GHwy8OReFPBHgWWwsYiWCJdLks3VmJTLMfUmvl349/GL4M/Fs3Wv+HPB8uia/dyrJJdrc5jfn5y0QUAs3rxzzSRrK3Klc+Xba5uLK4jvLRzHLCwdGHBVlOQR9DX9NHwK+JNt8XPhPovjuJgZrqALcgfw3EfySj/voZHsRX8yNfa/7L/7YFz+z14Z1TwtfaY2q213MLm2Al8vyZSu185ByrYU4GOnvRJXClPlepN+358RF8a/HmfQLR99p4cgWxXHTzj+8mP/AH0Qv/Aa+Iq1Nb1e+8Qazd6/qjmS5vppJ5WPd5GLMfzNZq7QwLjIzyPamZyd3c+xf2C9LvNR/aX0e4toy6WcF1PKw6InksgJ+rMAPc1+r37aOnXep/sy+KYbNC7RRQzEDk7I5kZj+ABNfnx8Jf2xvgp8FLCW08B+ApraS4AE87XYeWTHYuyZxnoOler3f/BS/wAKahay2N94OmmgmUpJG9yhVlYYIIKcgjrSe5vCUVGzZ+RVFerfFzxP8M/FevQ6n8MfD7+HbfYfPgaczK0hbIZOBsAHGBXlNM52FFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFSpDNIN0aMw9QCf5UAf//U5r9uv9h/xP8AD7xdqvxe+HyRXHhvUJXu54d6RyWkjktIArEboyclduSOmK/LjIPSv6mP28P+TeNZ/wCubf8AoJr+WVPu1zzVnoctRWeg6iiioICiiigAooooAKKKKYBRRRSAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA774a/DHxl8XPFUPg3wLbLdX0/RXkSJQMgbizkDAz2yfav6Vv2Y/2OfBXwW+FFt4T8V21vq+rTStdXtwyZXzpAoKR552KqgDPXk96/E//AIJ6/wDJxdj/ANcj/wChLX9QKfdrWmkbUorc/9k=" alt="Dr. Mollison, Orthopedic Surgeon">
+  </div>
+
+  <div class="intro">
+    <h1>Conflict Check</h1>
+    <p>Before any records are sent, please tell me who is involved so I can clear conflicts. It takes about two minutes. I will confirm by email within one business day.</p>
+  </div>
+
+  <!-- Posts to Zoho CRM exactly like the hosted form (webform 7504988000001909713). Keep the hidden inputs and field names. -->
+  <form id="webform7504988000001909713" name="WebForm7504988000001909713" action="https://crm.zoho.com/crm/WebForm" method="POST" accept-charset="UTF-8" onsubmit="return checkMandatory()">
+    <input type="text" style="display:none" name="xnQsjsdp" value="c8016f75d4accfd3a52c82b71faf3e9c587f643c5818faf1b5bf8f99134463ba">
+    <input type="hidden" name="zc_gad" id="zc_gad" value="">
+    <input type="text" style="display:none" name="xmIwtLD" value="8bbd67ca88d89072f19d393aff48555fb6900080846b0aefd35597c278f540c7ed084597b9fff4f98ced96a13dbbf0b6">
+    <input type="text" style="display:none" name="actionType" value="Q3VzdG9tTW9kdWxlMQ==">
+    <input type="text" style="display:none" name="returnURL" value="null">
+    <input type="hidden" name="COBJ1CF1" value="Referral Received">
+    <input type="hidden" name="COBJ1CF32" value="Not done">
+    <input type="text" style="display:none" name="aG9uZXlwb3Q" value="">
+
+    <fieldset>
+      <legend>Your firm</legend>
+      <div class="two">
+        <div class="row"><label for="COBJ1CF34">Firm name <span class="req">*</span></label><input type="text" id="COBJ1CF34" name="COBJ1CF34" maxlength="255"></div>
+        <div class="row"><label for="COBJ1CF35">Attorney name <span class="req">*</span></label><input type="text" id="COBJ1CF35" name="COBJ1CF35" maxlength="255"></div>
+      </div>
+      <div class="row"><label for="Email">Email <span class="req">*</span></label><input type="text" id="Email" name="Email" maxlength="100" autocomplete="email"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>The matter</legend>
+      <div class="row"><label for="COBJ1CF23">Matter name <span class="req">*</span></label><span class="hint">Plaintiff v. Defendant</span><input type="text" id="COBJ1CF23" name="COBJ1CF23" maxlength="255"></div>
+      <div class="row"><span class="lbl">Party you represent <span class="req">*</span></span>
+        <div class="choices">
+          <label><input type="radio" name="COBJ1CF4" value="Plaintiff"> Plaintiff</label>
+          <label><input type="radio" name="COBJ1CF4" value="Defense"> Defense</label>
+          <label><input type="radio" name="COBJ1CF4" value="Carrier"> Carrier</label>
+          <label><input type="radio" name="COBJ1CF4" value="Neutral"> Neutral</label>
+        </div>
+      </div>
+      <div class="two">
+        <div class="row"><label for="COBJ1CF2">Service requested <span class="req">*</span></label>
+          <select id="COBJ1CF2" name="COBJ1CF2">
+            <option value="-None-">Choose one</option>
+            <option value="Records Review">Records Review</option>
+            <option value="IME Exam">IME Exam</option>
+            <option value="Causation Opinion">Causation Opinion</option>
+            <option value="Addendum">Addendum</option>
+            <option value="Deposition / Testimony">Deposition / Testimony</option>
+          </select></div>
+        <div class="row"><label for="COBJ1CF18">Claimant or examinee <span class="req">*</span></label><input type="text" id="COBJ1CF18" name="COBJ1CF18" maxlength="255"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Everyone involved</legend>
+      <div class="row"><label for="COBJ1CF25">All other parties <span class="req">*</span></label><span class="hint">One per line</span><textarea id="COBJ1CF25" name="COBJ1CF25"></textarea></div>
+      <div class="row"><label for="COBJ1CF26">Opposing counsel and firm <span class="req">*</span></label><input type="text" id="COBJ1CF26" name="COBJ1CF26" maxlength="255"></div>
+      <div class="row"><label for="COBJ1CF27">Insurance carrier or claims administrator (TPA)</label><span class="hint">For example, the carrier or a third-party administrator such as Sedgwick</span><input type="text" id="COBJ1CF27" name="COBJ1CF27" maxlength="255"></div>
+      <div class="row"><label for="COBJ1CF28">Treating providers and facilities <span class="req">*</span></label><span class="hint">List the ones you know of, or write unknown</span><textarea id="COBJ1CF28" name="COBJ1CF28"></textarea></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Confirm</legend>
+      <div class="row"><label for="NAME">Your initials <span class="req">*</span></label><span class="hint">To confirm the details above</span><input type="text" id="NAME" name="NAME" maxlength="120" style="max-width:160px"></div>
+      <div class="row"><label for="captchaField">Enter the characters shown <span class="req">*</span></label>
+        <div class="captcha">
+          <input type="text" id="captchaField" name="enterdigest" maxlength="10">
+          <img id="imgid7504988000001909713" alt="captcha" src="https://crm.zoho.com/crm/CaptchaServlet?formId=8bbd67ca88d89072f19d393aff48555fb6900080846b0aefd35597c278f540c7ed084597b9fff4f98ced96a13dbbf0b6&amp;grpid=c8016f75d4accfd3a52c82b71faf3e9c587f643c5818faf1b5bf8f99134463ba">
+          <a href="javascript:;" onclick="reloadImg()">New image</a>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" id="formsubmit">Submit conflict check</button>
+      <span class="note">Please hold the records until I confirm.</span>
+    </div>
+  </form>
+ </div>
+ <footer>Scott Mollison MD LLC · Orthopedic Surgeon · ABOS Board Certified</footer>
+</div>
+<iframe name="captchaFrame" style="display:none"></iframe>
+<script>
+  function reloadImg(){var c=document.getElementById('imgid7504988000001909713');var s=c.src.split('&d')[0];c.src=s+'&d'+Date.now();}
+  function checkMandatory(){
+    var f=document.forms['WebForm7504988000001909713'];
+    var req=[['COBJ1CF34','Firm name'],['COBJ1CF35','Attorney name'],['Email','Email'],['COBJ1CF23','Matter name'],
+             ['COBJ1CF2','Service requested'],['COBJ1CF18','Claimant or examinee'],['COBJ1CF25','All other parties'],
+             ['COBJ1CF26','Opposing counsel and firm'],['COBJ1CF28','Treating providers and facilities'],['NAME','Your initials'],['enterdigest','The characters shown']];
+    for(var i=0;i<req.length;i++){var el=f[req[i][0]];var v=(el.value||'').trim();
+      if(!v||v==='-None-'){alert(req[i][1]+' is required.');el.focus();return false;}}
+    if(!f.querySelector('input[name=COBJ1CF4]:checked')){alert('Please choose the party you represent.');return false;}
+    var e=f.Email.value.trim(),a=e.indexOf('@'),d=e.lastIndexOf('.');
+    if(a<1||d<a+2||d+2>=e.length){alert('Please enter a valid email address.');f.Email.focus();return false;}
+    document.getElementById('formsubmit').setAttribute('disabled',true);
+    window.addEventListener('focus',function back(){document.getElementById('formsubmit').removeAttribute('disabled');reloadImg();window.removeEventListener('focus',back);});
+    return true;
+  }
+</script>
+</body>
+</html>
