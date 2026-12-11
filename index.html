@@ -86,6 +86,8 @@
     <input type="text" style="display:none" name="returnURL" value="null">
     <input type="hidden" name="COBJ1CF1" value="Referral Received">
     <input type="hidden" name="COBJ1CF32" value="Not done">
+    <!-- NAME is the case number field; Zoho requires it. "NEW" is replaced with the next case number after the conflict search. -->
+    <input type="hidden" name="NAME" value="NEW">
     <input type="hidden" name="COBJ1CF54" id="dobOut" value="">
     <input type="text" style="display:none" name="aG9uZXlwb3Q" value="">
 
@@ -195,7 +197,6 @@
     <fieldset>
       <legend>7. Confirm</legend>
       <div class="row"><label class="gate"><input type="checkbox" id="COBJ1CF64" name="COBJ1CF64"> <span>I confirm I have not sent Dr. Mollison any medical records or confidential case facts, and will not until he confirms there is no conflict. <span class="req">*</span></span></label></div>
-      <div class="row"><label for="NAME">Your initials <span class="req">*</span></label><span class="hint">To confirm the details above</span><input type="text" id="NAME" name="NAME" maxlength="120" style="max-width:160px"></div>
       <div class="row"><label for="captchaField">Enter the characters shown <span class="req">*</span></label>
         <div class="captcha">
           <input type="text" id="captchaField" name="enterdigest" maxlength="10">
@@ -220,7 +221,7 @@
     var req=[['COBJ1CF2','Service requested'],['COBJ1CF47','Role you need me in'],['COBJ1CF23','Matter name'],
              ['COBJ1CF35','Your name'],['COBJ1CF34','Firm or company'],['Email','Email'],['COBJ1CF37','Phone'],['COBJ1CF38','Your role'],
              ['COBJ1CF18','Patient or claimant name'],['dob','Date of birth'],['COBJ1CF25','Opposing parties'],
-             ['COBJ1CF26','Opposing counsel and firm'],['COBJ1CF28','Treating providers'],['NAME','Your initials'],['enterdigest','The characters shown']];
+             ['COBJ1CF26','Opposing counsel and firm'],['COBJ1CF28','Treating providers'],['enterdigest','The characters shown']];
     for(var i=0;i<req.length;i++){var el=f[req[i][0]]||document.getElementById(req[i][0]);var v=(el.value||'').trim();
       if(!v||v==='-None-'){alert(req[i][1]+' is required.');el.focus();return false;}}
     var groups=[['COBJ1CF4','the party you represent'],['COBJ1CF3','at least one practice area'],['COBJ1CF5','at least one state']];
